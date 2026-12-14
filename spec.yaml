@@ -6,7 +6,10 @@
 #   4. 手工规则单独一层，优先级最高
 #   5. 全部走内核 rule-providers + interval 自动更新，不依赖任何构建/补丁脚本
 
-base_url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main
+# 两个发布地址，生成两套 openclash 配置（内容完全相同，只是 URL 不同）
+# 实测（2026-12-15，软路由视角）：156 0.52s / raw.githubusercontent 1.13s / jsdelivr 4.0s / gh-proxy 连不上
+base_url: http://8.148.20.156/rules-v2            # 国内主源（软路由用这个）
+base_url_global: https://raw.githubusercontent.com/tbohu12-afk/my-rules/main   # 海外/面板用
 
 # —— 基础分流（surge/ 目录，源自 Loyalsoldier/clash-rules）——
 base:

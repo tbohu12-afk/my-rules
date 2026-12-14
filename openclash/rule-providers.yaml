@@ -3,349 +3,349 @@ rule-providers:
     type: http
     behavior: domain
     format: yaml
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/clash/reject.txt
+    url: http://8.148.20.156/rules-v2/clash/reject.txt
     path: ./rule_provider/base-reject.yaml
     interval: 86400
   base-private:
     type: http
     behavior: domain
     format: yaml
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/clash/private.txt
+    url: http://8.148.20.156/rules-v2/clash/private.txt
     path: ./rule_provider/base-private.yaml
     interval: 86400
   base-lancidr:
     type: http
     behavior: ipcidr
     format: yaml
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/clash/lancidr.txt
+    url: http://8.148.20.156/rules-v2/clash/lancidr.txt
     path: ./rule_provider/base-lancidr.yaml
     interval: 86400
   base-apple:
     type: http
     behavior: domain
     format: yaml
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/clash/apple.txt
+    url: http://8.148.20.156/rules-v2/clash/apple.txt
     path: ./rule_provider/base-apple.yaml
     interval: 86400
   base-icloud:
     type: http
     behavior: domain
     format: yaml
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/clash/icloud.txt
+    url: http://8.148.20.156/rules-v2/clash/icloud.txt
     path: ./rule_provider/base-icloud.yaml
     interval: 86400
   base-gfw:
     type: http
     behavior: domain
     format: yaml
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/clash/gfw.txt
+    url: http://8.148.20.156/rules-v2/clash/gfw.txt
     path: ./rule_provider/base-gfw.yaml
     interval: 86400
   base-direct:
     type: http
     behavior: domain
     format: yaml
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/clash/direct.txt
+    url: http://8.148.20.156/rules-v2/clash/direct.txt
     path: ./rule_provider/base-direct.yaml
     interval: 86400
   base-proxy:
     type: http
     behavior: domain
     format: yaml
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/clash/proxy.txt
+    url: http://8.148.20.156/rules-v2/clash/proxy.txt
     path: ./rule_provider/base-proxy.yaml
     interval: 86400
   base-telegramcidr:
     type: http
     behavior: ipcidr
     format: yaml
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/clash/telegramcidr.txt
+    url: http://8.148.20.156/rules-v2/clash/telegramcidr.txt
     path: ./rule_provider/base-telegramcidr.yaml
     interval: 86400
   base-cncidr:
     type: http
     behavior: ipcidr
     format: yaml
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/clash/cncidr.txt
+    url: http://8.148.20.156/rules-v2/clash/cncidr.txt
     path: ./rule_provider/base-cncidr.yaml
     interval: 86400
   biz-google:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/google.mrs
+    url: http://8.148.20.156/rules-v2/mrs/google.mrs
     path: ./rule_provider/biz-google.mrs
     interval: 86400
   biz-youtube:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/youtube.mrs
+    url: http://8.148.20.156/rules-v2/mrs/youtube.mrs
     path: ./rule_provider/biz-youtube.mrs
     interval: 86400
   biz-category-ai-not-cn:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/category-ai-!cn.mrs
+    url: http://8.148.20.156/rules-v2/mrs/category-ai-!cn.mrs
     path: ./rule_provider/biz-category-ai-not-cn.mrs
     interval: 86400
   biz-openai:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/openai.mrs
+    url: http://8.148.20.156/rules-v2/mrs/openai.mrs
     path: ./rule_provider/biz-openai.mrs
     interval: 86400
   biz-anthropic:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/anthropic.mrs
+    url: http://8.148.20.156/rules-v2/mrs/anthropic.mrs
     path: ./rule_provider/biz-anthropic.mrs
     interval: 86400
   biz-github:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/github.mrs
+    url: http://8.148.20.156/rules-v2/mrs/github.mrs
     path: ./rule_provider/biz-github.mrs
     interval: 86400
   biz-gitlab:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/gitlab.mrs
+    url: http://8.148.20.156/rules-v2/mrs/gitlab.mrs
     path: ./rule_provider/biz-gitlab.mrs
     interval: 86400
   biz-docker:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/docker.mrs
+    url: http://8.148.20.156/rules-v2/mrs/docker.mrs
     path: ./rule_provider/biz-docker.mrs
     interval: 86400
   biz-npmjs:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/npmjs.mrs
+    url: http://8.148.20.156/rules-v2/mrs/npmjs.mrs
     path: ./rule_provider/biz-npmjs.mrs
     interval: 86400
   biz-category-dev:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/category-dev.mrs
+    url: http://8.148.20.156/rules-v2/mrs/category-dev.mrs
     path: ./rule_provider/biz-category-dev.mrs
     interval: 86400
   biz-category-social-media-not-cn:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/category-social-media-!cn.mrs
+    url: http://8.148.20.156/rules-v2/mrs/category-social-media-!cn.mrs
     path: ./rule_provider/biz-category-social-media-not-cn.mrs
     interval: 86400
   biz-twitter:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/twitter.mrs
+    url: http://8.148.20.156/rules-v2/mrs/twitter.mrs
     path: ./rule_provider/biz-twitter.mrs
     interval: 86400
   biz-telegram:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/telegram.mrs
+    url: http://8.148.20.156/rules-v2/mrs/telegram.mrs
     path: ./rule_provider/biz-telegram.mrs
     interval: 86400
   biz-facebook:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/facebook.mrs
+    url: http://8.148.20.156/rules-v2/mrs/facebook.mrs
     path: ./rule_provider/biz-facebook.mrs
     interval: 86400
   biz-instagram:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/instagram.mrs
+    url: http://8.148.20.156/rules-v2/mrs/instagram.mrs
     path: ./rule_provider/biz-instagram.mrs
     interval: 86400
   biz-whatsapp:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/whatsapp.mrs
+    url: http://8.148.20.156/rules-v2/mrs/whatsapp.mrs
     path: ./rule_provider/biz-whatsapp.mrs
     interval: 86400
   biz-discord:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/discord.mrs
+    url: http://8.148.20.156/rules-v2/mrs/discord.mrs
     path: ./rule_provider/biz-discord.mrs
     interval: 86400
   biz-reddit:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/reddit.mrs
+    url: http://8.148.20.156/rules-v2/mrs/reddit.mrs
     path: ./rule_provider/biz-reddit.mrs
     interval: 86400
   biz-category-communication:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/category-communication.mrs
+    url: http://8.148.20.156/rules-v2/mrs/category-communication.mrs
     path: ./rule_provider/biz-category-communication.mrs
     interval: 86400
   biz-netflix:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/netflix.mrs
+    url: http://8.148.20.156/rules-v2/mrs/netflix.mrs
     path: ./rule_provider/biz-netflix.mrs
     interval: 86400
   biz-disney:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/disney.mrs
+    url: http://8.148.20.156/rules-v2/mrs/disney.mrs
     path: ./rule_provider/biz-disney.mrs
     interval: 86400
   biz-hbo:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/hbo.mrs
+    url: http://8.148.20.156/rules-v2/mrs/hbo.mrs
     path: ./rule_provider/biz-hbo.mrs
     interval: 86400
   biz-primevideo:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/primevideo.mrs
+    url: http://8.148.20.156/rules-v2/mrs/primevideo.mrs
     path: ./rule_provider/biz-primevideo.mrs
     interval: 86400
   biz-spotify:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/spotify.mrs
+    url: http://8.148.20.156/rules-v2/mrs/spotify.mrs
     path: ./rule_provider/biz-spotify.mrs
     interval: 86400
   biz-category-media:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/category-media.mrs
+    url: http://8.148.20.156/rules-v2/mrs/category-media.mrs
     path: ./rule_provider/biz-category-media.mrs
     interval: 86400
   biz-category-games:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/category-games.mrs
+    url: http://8.148.20.156/rules-v2/mrs/category-games.mrs
     path: ./rule_provider/biz-category-games.mrs
     interval: 86400
   biz-steam:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/steam.mrs
+    url: http://8.148.20.156/rules-v2/mrs/steam.mrs
     path: ./rule_provider/biz-steam.mrs
     interval: 86400
   biz-epicgames:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/epicgames.mrs
+    url: http://8.148.20.156/rules-v2/mrs/epicgames.mrs
     path: ./rule_provider/biz-epicgames.mrs
     interval: 86400
   biz-playstation:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/playstation.mrs
+    url: http://8.148.20.156/rules-v2/mrs/playstation.mrs
     path: ./rule_provider/biz-playstation.mrs
     interval: 86400
   biz-xbox:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/xbox.mrs
+    url: http://8.148.20.156/rules-v2/mrs/xbox.mrs
     path: ./rule_provider/biz-xbox.mrs
     interval: 86400
   biz-nintendo:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/nintendo.mrs
+    url: http://8.148.20.156/rules-v2/mrs/nintendo.mrs
     path: ./rule_provider/biz-nintendo.mrs
     interval: 86400
   biz-aws:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/aws.mrs
+    url: http://8.148.20.156/rules-v2/mrs/aws.mrs
     path: ./rule_provider/biz-aws.mrs
     interval: 86400
   biz-azure:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/azure.mrs
+    url: http://8.148.20.156/rules-v2/mrs/azure.mrs
     path: ./rule_provider/biz-azure.mrs
     interval: 86400
   biz-cloudflare:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/cloudflare.mrs
+    url: http://8.148.20.156/rules-v2/mrs/cloudflare.mrs
     path: ./rule_provider/biz-cloudflare.mrs
     interval: 86400
   biz-paypal:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/paypal.mrs
+    url: http://8.148.20.156/rules-v2/mrs/paypal.mrs
     path: ./rule_provider/biz-paypal.mrs
     interval: 86400
   biz-stripe:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/stripe.mrs
+    url: http://8.148.20.156/rules-v2/mrs/stripe.mrs
     path: ./rule_provider/biz-stripe.mrs
     interval: 86400
   biz-amazon:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/amazon.mrs
+    url: http://8.148.20.156/rules-v2/mrs/amazon.mrs
     path: ./rule_provider/biz-amazon.mrs
     interval: 86400
   biz-ebay:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/ebay.mrs
+    url: http://8.148.20.156/rules-v2/mrs/ebay.mrs
     path: ./rule_provider/biz-ebay.mrs
     interval: 86400
   biz-category-porn:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/category-porn.mrs
+    url: http://8.148.20.156/rules-v2/mrs/category-porn.mrs
     path: ./rule_provider/biz-category-porn.mrs
     interval: 86400
   biz-category-speedtest:
     type: http
     behavior: domain
     format: mrs
-    url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/category-speedtest.mrs
+    url: http://8.148.20.156/rules-v2/mrs/category-speedtest.mrs
     path: ./rule_provider/biz-category-speedtest.mrs
     interval: 86400

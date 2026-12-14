@@ -36,9 +36,9 @@ def pname(kind, name):
     return f'{kind}-{name}'.replace('!', 'not-').replace('@', '-')
 
 
-def build():
+def build(base_url=None):
     spec, manual = load()
-    base_url = spec['base_url'].rstrip('/')
+    base_url = (base_url or spec['base_url']).rstrip('/')
     interval = int(spec.get('interval', 86400))
 
     providers, rules, manual_rules = {}, [], []
@@ -100,23 +100,29 @@ def build():
     return spec, providers, rules, manual_rules
 
 
-def main():
-    spec, providers, rules, manual_rules = build()
-    oc = os.path.join(ROOT, 'openclash')
+def write_dir(subdir, providers, rules, manual_rules):
+    oc = os.path.join(ROOT, subdir)
     os.makedirs(oc, exist_ok=True)
-
     with open(os.path.join(oc, 'rule-providers.yaml'), 'w', encoding='utf-8') as f:
         yaml.safe_dump({'rule-providers': providers}, f, allow_unicode=True,
                        sort_keys=False, width=1000)
     with open(os.path.join(oc, 'rules.yaml'), 'w', encoding='utf-8') as f:
         yaml.safe_dump({'rules': rules}, f, allow_unicode=True, sort_keys=False, width=1000)
-
-    # OpenClash 原生自定义规则文件格式：顶层 rules: 列表，插件会插到 rules 最顶部
+    # OpenClash 原生自定义规则：顶层 rules: 列表，插件会插到 rules 最顶部
     with open(os.path.join(oc, 'custom-rules.list'), 'w', encoding='utf-8') as f:
         f.write('rules:\n')
         f.write('# 由 tools/gen.py 生成，来源 manual/manual-rules.yaml；勿手改\n')
         for line in manual_rules:
             f.write(f'- {line}\n')
+
+
+def main():
+    spec = load()[0]
+    _, providers, rules, manual_rules = build(spec['base_url'])
+    write_dir('openclash', providers, rules, manual_rules)
+    if spec.get('base_url_global'):
+        _, gp, gr, gm = build(spec['base_url_global'])
+        write_dir('openclash-global', gp, gr, gm)
 
     used_groups = sorted({r.split(',')[-1] for r in rules} | {'DIRECT'})
     print(f'rule-providers: {len(providers)} 个'

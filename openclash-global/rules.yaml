@@ -1,0 +1,83 @@
+rules:
+- DOMAIN-SUFFIX,talkatone.com,🏠 美国住宅
+- DOMAIN-SUFFIX,talkatone.net,🏠 美国住宅
+- DOMAIN-SUFFIX,tktn.be,🏠 美国住宅
+- DOMAIN-SUFFIX,acidicshoulder.pro,🛑 广告拦截
+- DOMAIN-SUFFIX,agentrouter.org,custom-vl-reality-f3f22742
+- DOMAIN-SUFFIX,oracle.com,DIRECT
+- DOMAIN-SUFFIX,oraclecloud.com,DIRECT
+- DOMAIN-SUFFIX,steamcontent.com,DIRECT
+- DOMAIN-SUFFIX,steamcontent.net,DIRECT
+- DOMAIN-SUFFIX,clngaa.com,DIRECT
+- DOMAIN-SUFFIX,kngcdn.com,DIRECT
+- DOMAIN-SUFFIX,steampipe.akamaized.net,DIRECT
+- DOMAIN-SUFFIX,steamcdn-a.akamaihd.net,DIRECT
+- DOMAIN-SUFFIX,muse.ai,🇸🇬 新加坡
+- DOMAIN-SUFFIX,akamai.steamstatic.com,🇸🇬 新加坡
+- DOMAIN-SUFFIX,fastly.steamstatic.com,🇸🇬 新加坡
+- DOMAIN-SUFFIX,javbus.com,🔞 JAV
+- DOMAIN-SUFFIX,javdb.com,🔞 JAV
+- DOMAIN-SUFFIX,missav.com,🔞 JAV
+- DOMAIN-SUFFIX,missav.ws,🔞 JAV
+- DOMAIN-SUFFIX,supjav.com,🔞 JAV
+- DOMAIN-SUFFIX,javmix.com,🔞 JAV
+- DOMAIN-SUFFIX,jav321.com,🔞 JAV
+- DOMAIN-SUFFIX,91porn.com,🔞 JAV
+- DOMAIN-SUFFIX,av01.tv,🔞 JAV
+- DOMAIN-SUFFIX,codearts.ap-southeast-1.huaweicloud.com,☁️ 云服务
+- DOMAIN-SUFFIX,snap-access.ap-southeast-1.myhuaweicloud.com,☁️ 云服务
+- DOMAIN-SUFFIX,console-intl.huaweicloud.com,☁️ 云服务
+- DOMAIN-SUFFIX,111449.xyz,DIRECT
+- RULE-SET,base-private,DIRECT
+- RULE-SET,base-lancidr,DIRECT,no-resolve
+- RULE-SET,base-reject,🛑 广告拦截
+- RULE-SET,base-icloud,DIRECT
+- RULE-SET,base-apple,DIRECT
+- RULE-SET,base-gfw,🌍 全球代理
+- RULE-SET,base-direct,🇨🇳 直连
+- DOMAIN-KEYWORD,jav,🔞 JAV
+- RULE-SET,biz-google,🌐 谷歌
+- RULE-SET,biz-youtube,🌐 谷歌
+- RULE-SET,biz-category-ai-not-cn,🤖 AI
+- RULE-SET,biz-openai,🤖 AI
+- RULE-SET,biz-anthropic,🤖 AI
+- RULE-SET,biz-github,🐙 开发
+- RULE-SET,biz-gitlab,🐙 开发
+- RULE-SET,biz-docker,🐙 开发
+- RULE-SET,biz-npmjs,🐙 开发
+- RULE-SET,biz-category-dev,🐙 开发
+- RULE-SET,biz-category-social-media-not-cn,💬 社交
+- RULE-SET,biz-twitter,💬 社交
+- RULE-SET,biz-telegram,💬 社交
+- RULE-SET,biz-facebook,💬 社交
+- RULE-SET,biz-instagram,💬 社交
+- RULE-SET,biz-whatsapp,💬 社交
+- RULE-SET,biz-discord,💬 社交
+- RULE-SET,biz-reddit,💬 社交
+- RULE-SET,biz-category-communication,💬 社交
+- RULE-SET,biz-netflix,📺 流媒体
+- RULE-SET,biz-disney,📺 流媒体
+- RULE-SET,biz-hbo,📺 流媒体
+- RULE-SET,biz-primevideo,📺 流媒体
+- RULE-SET,biz-spotify,📺 流媒体
+- RULE-SET,biz-category-media,📺 流媒体
+- RULE-SET,biz-category-games,🎮 游戏
+- RULE-SET,biz-steam,🎮 游戏
+- RULE-SET,biz-epicgames,🎮 游戏
+- RULE-SET,biz-playstation,🎮 游戏
+- RULE-SET,biz-xbox,🎮 游戏
+- RULE-SET,biz-nintendo,🎮 游戏
+- RULE-SET,biz-aws,☁️ 云服务
+- RULE-SET,biz-azure,☁️ 云服务
+- RULE-SET,biz-cloudflare,☁️ 云服务
+- RULE-SET,biz-paypal,🛒 购物支付
+- RULE-SET,biz-stripe,🛒 购物支付
+- RULE-SET,biz-amazon,🛒 购物支付
+- RULE-SET,biz-ebay,🛒 购物支付
+- RULE-SET,biz-category-porn,🔞 JAV
+- RULE-SET,biz-category-speedtest,⚡ 测速下载
+- RULE-SET,base-proxy,🌍 全球代理
+- RULE-SET,base-telegramcidr,🌍 全球代理,no-resolve
+- RULE-SET,base-cncidr,🇨🇳 直连,no-resolve
+- GEOIP,CN,🇨🇳 直连
+- MATCH,🌍 全球代理
