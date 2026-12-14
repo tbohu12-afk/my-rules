@@ -83,3 +83,33 @@ python3 tools/check-conflicts.py  # 体检，有 FAIL 必须先修
 
 - clash-rules：GPL-3.0
 - meta-rules-dat：GPL-3.0
+
+## 个人规则维护（v2 的主要工作面）
+
+底座（`clash/`、`mrs/`）**冻结于 2026-12-15**，之后不再同步上游。
+所有变化都发生在个人规则层 `manual/manual-rules.yaml`。
+
+```bash
+# 加一条纠正（自动写入、生成、体检；不通过会回滚）
+python3 tools/add-rule.py "DOMAIN-SUFFIX,x.com,🇨🇳 直连" --why "上游误判成代理，实际国内可直连"
+
+# 关键字规则必须排在 direct 之后，否则误伤国内域名
+python3 tools/add-rule.py "DOMAIN-KEYWORD,foo,🔞 JAV" --why "..." --position after-direct
+
+python3 tools/add-rule.py --list                       # 看现有规则
+python3 tools/add-rule.py --remove "DOMAIN-SUFFIX,x.com"
+
+# 体检：失效域名 / 可退休 / 上游冲突 / 被抢占 / 当前命中
+python3 tools/review-rules.py --proxy http://...       # DoH 需走代理
+python3 tools/review-rules.py --no-dns --hits          # 离线 + 查路由当前命中
+
+# 误分流巡检（只报告，绝不自动改）
+python3 tools/inspect-misroute.py
+```
+
+每条规则都带 `intent`（为什么加）、`category`、`added` 日期，回顾时能想起当初的判断。
+
+### 路由侧生效
+个人规则走 OpenClash 原生自定义规则（`/etc/openclash/custom/openclash_custom_rules.list`，
+需 `enable_custom_clash_rules=1`），OpenClash 每次启动会把它插到 `rules` 最顶部。
+所以改完规则 → `deploy-mirror.sh` → 路由同步 custom rules → 重启即生效，订阅更新也丢不了。
