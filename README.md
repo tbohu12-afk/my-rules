@@ -99,9 +99,10 @@ python3 tools/add-rule.py "DOMAIN-KEYWORD,foo,🔞 JAV" --why "..." --position a
 python3 tools/add-rule.py --list                       # 看现有规则
 python3 tools/add-rule.py --remove "DOMAIN-SUFFIX,x.com"
 
-# 体检：失效域名 / 可退休 / 上游冲突 / 被抢占 / 当前命中
-python3 tools/review-rules.py --proxy http://...       # DoH 需走代理
-python3 tools/review-rules.py --no-dns --hits          # 离线 + 查路由当前命中
+# 体检：默认只跟上游比对（可退休 / 上游冲突 / 被抢占），不联网
+python3 tools/review-rules.py --hits                   # 顺带查路由当前命中
+python3 tools/review-rules.py --dns                    # 可选：加做 DNS 复核（慢，CDN 域名会误报）
+bash tools/monthly-review.sh                           # 月度体检，报告写到 docs/my-rules-review/
 
 # 误分流巡检（只报告，绝不自动改）
 python3 tools/inspect-misroute.py

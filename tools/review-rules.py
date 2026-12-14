@@ -2,19 +2,19 @@
 """个人规则体检：哪些该留、哪些该改、哪些该删。只报告，不自动改。
 
 用法:
-  python3 tools/review-rules.py                # 全部检查
-  python3 tools/review-rules.py --no-dns       # 跳过 DNS（离线时用）
+  python3 tools/review-rules.py                # 默认：只跟上游比对，不联网
   python3 tools/review-rules.py --hits         # 额外查路由当前连接里命中了哪些个人规则
-  python3 tools/review-rules.py --doh https://cloudflare-dns.com/dns-query   # 换 DoH 端点
+  python3 tools/review-rules.py --dns          # 可选：加做 DNS 复核（慢，且 CDN 域名会误报）
 
 检查项:
-  1. 失效域名   DNS 复核：NXDOMAIN / 无解析记录
-  2. 上游已覆盖  个人规则与上游清单指向一致 → 可以退休
-  3. 上游冲突    个人规则与上游清单指向不一致 → 保留（你优先），但要知情
-  4. 被抢占      个人规则被更靠前的 private/reject 盖住 → 永远不生效
-  5. 当前命中    （--hits）路由 /connections 里实际命中情况
+  1. 上游已覆盖  个人规则与上游清单指向一致 → 可以退休
+  2. 上游冲突    个人规则与上游清单指向不一致 → 保留（你优先），但要知情
+  3. 被抢占      个人规则被更靠前的 private/reject 盖住 → 永远不生效
+  4. 当前命中    （--hits）路由 /connections 里实际命中情况
+  5. 失效域名    （--dns，默认关闭）DNS 复核 NXDOMAIN / 无解析记录
 
-DNS 默认用阿里 DoH（国内直连可用）；Cloudflare DoH 从 fnOS 直连会卡死。
+默认不联网：全量 DNS 探测慢且噪音大（Steam CDN 域名经常阶段性无解析记录），
+判断规则是否还有必要，跟上游清单比对就够了。
 """
 import argparse
 import concurrent.futures
@@ -86,7 +86,8 @@ def fetch_hits(secret):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--no-dns', action='store_true')
+    ap.add_argument('--dns', action='store_true', help='加做 DNS 复核（默认关闭）')
+    ap.add_argument('--no-dns', action='store_true', help=argparse.SUPPRESS)
     ap.add_argument('--hits', action='store_true')
     ap.add_argument('--doh', default=DOH, help='DoH 端点，默认阿里 DNS')
     ap.add_argument('--proxy', default=os.environ.get('MYRULES_PROXY', ''),
@@ -102,11 +103,11 @@ def main():
     rules = manual['manual_rules']
     base = {n: load_list(c['file']) for n, c in spec['base'].items()}
 
-    report = {'失效': [], '可退休': [], '上游冲突': [], '被抢占': [], '当前命中': []}
+    report = {'可退休': [], '上游冲突': [], '被抢占': [], '当前命中': [], '失效': []}
 
     # 1) DNS：并发查询
     dns_status = {}
-    if not args.no_dns:
+    if args.dns:
         targets = sorted({r['rule'].split(',')[1].lower() for r in rules
                           if r['rule'].split(',')[0] in ('DOMAIN', 'DOMAIN-SUFFIX')})
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:

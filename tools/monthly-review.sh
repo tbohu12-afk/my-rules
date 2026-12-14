@@ -10,7 +10,7 @@ cd "$ROOT" || exit 1
 {
   echo "# my-rules 月度体检 $(date '+%F %T')"
   echo
-  echo "## 一、个人规则体检（review-rules.py）"
+  echo "## 一、个人规则体检（review-rules.py，跟上游比对，不联网）"
   echo '```'
   python3 -u tools/review-rules.py --hits 2>&1
   echo '```'
