@@ -1,0 +1,52 @@
+# my-rules v2 规格：唯一事实源。gen.py 据此生成 openclash/*.yaml 与 templates/*.ini
+# 设计原则（吸取 v1 教训）：
+#   1. 只有两个数据来源：clash-rules（基础三类分流）+ MetaCubeX mrs（业务分组），职责不重叠
+#   2. direct 必须在业务分组之前 —— 业务分类永远抢不走国内直连
+#   3. 广告只由 reject 负责，不再叠 GEOSITE,category-ads-all
+#   4. 手工规则单独一层，优先级最高
+#   5. 全部走内核 rule-providers + interval 自动更新，不依赖任何构建/补丁脚本
+
+base_url: https://gh-proxy.com/https://raw.githubusercontent.com/tbohu12-afk/my-rules/main
+
+# —— 基础分流（surge/ 目录，源自 Loyalsoldier/clash-rules）——
+base:
+  reject:      { file: reject.txt,      behavior: domain,  group: "🛑 广告拦截" }
+  private:     { file: private.txt,     behavior: domain,  group: DIRECT }
+  lancidr:     { file: lancidr.txt,     behavior: ipcidr,  group: DIRECT, no_resolve: true }
+  apple:       { file: apple.txt,       behavior: domain,  group: DIRECT }
+  icloud:      { file: icloud.txt,      behavior: domain,  group: DIRECT }
+  gfw:         { file: gfw.txt,         behavior: domain,  group: "🌍 全球代理" }
+  direct:      { file: direct.txt,      behavior: domain,  group: "🇨🇳 直连" }
+  proxy:       { file: proxy.txt,       behavior: domain,  group: "🌍 全球代理" }
+  telegramcidr: { file: telegramcidr.txt,behavior: ipcidr,  group: "🌍 全球代理", no_resolve: true }
+  cncidr:      { file: cncidr.txt,      behavior: ipcidr,  group: "🇨🇳 直连", no_resolve: true }
+
+# —— 业务分组（mrs/ 目录，源自 MetaCubeX/meta-rules-dat，mihomo 原生）——
+business:
+  "🌐 谷歌":     [google, youtube]
+  "🤖 AI":       [category-ai-!cn, openai, anthropic]
+  "🐙 开发":     [github, gitlab, docker, npmjs, category-dev]
+  "💬 社交":     [category-social-media-!cn, twitter, telegram, facebook, instagram, whatsapp, discord, reddit, category-communication]
+  "📺 流媒体":   [netflix, disney, hbo, primevideo, spotify, category-media]
+  "🎮 游戏":     [category-games, steam, epicgames, playstation, xbox, nintendo]
+  "☁️ 云服务":   [aws, azure, cloudflare]
+  "🛒 购物支付": [paypal, stripe, amazon, ebay]
+  "🔞 JAV":      [category-porn]
+  "⚡ 测速下载": [category-speedtest]
+
+# —— 明确不用的上游文件（避免重复引入冲突）——
+unused:
+  tld-not-cn.txt: "会把非 CN 顶级域整体代理，过于激进"
+  google.txt:     "上游标注[慎用]；谷歌分流交给 mrs/google"
+  tld-not-cn.txt: "会把非 CN 顶级域整体代理，过于激进"
+  greatfire.txt:  "已被 proxy 覆盖"
+  applications.txt: "classical/PROCESS-NAME，语义需单独确认，暂不启用"
+  category-ai-chat-!cn.mrs: "与 category-ai-!cn 内容完全相同（上游即 include 关系），重复"
+
+# —— 规则顺序（唯一事实源，gen.py 与 check-conflicts.py 都只读这里）——
+# 三层优先级：明确被墙(gfw) > 国内直连(direct) > 业务分组(mrs) > 其余被墙(proxy)
+order:
+  before_business: [private, lancidr, reject, icloud, apple, gfw, direct]
+  after_business:  [proxy, telegramcidr, cncidr]
+
+interval: 86400

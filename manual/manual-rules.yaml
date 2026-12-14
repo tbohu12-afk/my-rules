@@ -1,0 +1,116 @@
+# OpenClash 手工规则底账（2026-12-15 从 192.168.124.2 /etc/openclash/config/zJ.yaml 提取）
+# 这些是用户手工维护、必须保留的规则。换基座/重建时整体迁移，组名按新基座的组名重映射。
+# 原始顺序见 manual-rules-raw.txt；完整 81 条现状见 current-rules-full-20261215.txt
+#
+# 注意（迁移必读）：
+#   1. 三条规则直接点名国家组「🇸🇬 新加坡」——新基座若没有同名组，必须改指向，否则规则失效。
+#   2. agentrouter.org 钉死单节点 custom-vl-reality-f3f22742，节点名变了要同步。
+#   3. DOMAIN-KEYWORD,jav 是关键字规则，已确认误伤 31 个国内域名（blogjava.net / javaeye.com /
+#      javascriptcn.com / dejavu.apple.com …）。迁移时建议改成显式域名列表。
+#   4. talkatone.net、kngcdn.com 已确认 NXDOMAIN（2026-12-15 DoH 复核），可考虑删除。
+#   5. steamcontent.com / akamai.steamstatic.com / fastly.steamstatic.com / 111449.xyz 域名存在但当前无解析记录。
+
+manual_rules:
+  # —— 🏠 美国住宅（住宅出口池）——
+  - rule: DOMAIN-SUFFIX,talkatone.com
+    group: 🏠 美国住宅
+    intent: Talkatone 必须走美国住宅出口
+  - rule: DOMAIN-SUFFIX,talkatone.net
+    group: 🏠 美国住宅
+    intent: 同上（域名已 NXDOMAIN，可删）
+  - rule: DOMAIN-SUFFIX,tktn.be
+    group: 🏠 美国住宅
+    intent: Talkatone 关联域
+
+  # —— 🛑 广告拦截（单点）——
+  - rule: DOMAIN-SUFFIX,acidicshoulder.pro
+    group: 🛑 广告拦截
+    intent: 手动拉黑
+
+  # —— 钉死单节点 ——
+  - rule: DOMAIN-SUFFIX,agentrouter.org
+    group: custom-vl-reality-f3f22742
+    intent: 钉死自建 reality 节点，节点名变化需同步
+
+  # —— DIRECT：甲骨文 ——
+  - rule: DOMAIN-SUFFIX,oracle.com
+    group: DIRECT
+    intent: 甲骨文全域直连（2026-12-07 修复：DNS 必须走国内，否则拿到海外 IP 连不上）
+  - rule: DOMAIN-SUFFIX,oraclecloud.com
+    group: DIRECT
+    intent: 同上
+
+  # —— DIRECT：Steam 下载/CDN ——
+  - rule: DOMAIN-SUFFIX,steamcontent.com
+    group: DIRECT
+    intent: Steam 内容分发直连（当前无解析记录）
+  - rule: DOMAIN-SUFFIX,steamcontent.net
+    group: DIRECT
+    intent: Steam 内容分发直连
+  - rule: DOMAIN-SUFFIX,clngaa.com
+    group: DIRECT
+    intent: Steam CDN 直连
+  - rule: DOMAIN-SUFFIX,kngcdn.com
+    group: DIRECT
+    intent: Steam CDN 直连（域名已 NXDOMAIN，可删）
+  - rule: DOMAIN-SUFFIX,steampipe.akamaized.net
+    group: DIRECT
+    intent: Steam CDN 直连
+  - rule: DOMAIN-SUFFIX,steamcdn-a.akamaihd.net
+    group: DIRECT
+    intent: Steam CDN 直连
+
+  # —— 🇸🇬 新加坡（点名国家组，迁移时必须改指向）——
+  - rule: DOMAIN-SUFFIX,muse.ai
+    group: 🇸🇬 新加坡
+    intent: 指定新加坡出口
+  - rule: DOMAIN-SUFFIX,akamai.steamstatic.com
+    group: 🇸🇬 新加坡
+    intent: Steam 静态资源走新加坡（当前无解析记录）
+  - rule: DOMAIN-SUFFIX,fastly.steamstatic.com
+    group: 🇸🇬 新加坡
+    intent: 同上
+
+  # —— 🔞 JAV ——
+  - rule: DOMAIN-KEYWORD,jav
+    group: 🔞 JAV
+    position: after-direct
+    intent: 关键字抓 JAV 站；⚠️ 放顶层会误伤 31 个国内域名（blogjava.net 等），
+            因此排在 direct 之后 —— 国内站走直连，JAV 站仍由 category-porn 接管
+  - rule: DOMAIN-SUFFIX,javbus.com
+    group: 🔞 JAV
+  - rule: DOMAIN-SUFFIX,javdb.com
+    group: 🔞 JAV
+  - rule: DOMAIN-SUFFIX,missav.com
+    group: 🔞 JAV
+  - rule: DOMAIN-SUFFIX,missav.ws
+    group: 🔞 JAV
+  - rule: DOMAIN-SUFFIX,supjav.com
+    group: 🔞 JAV
+  - rule: DOMAIN-SUFFIX,javmix.com
+    group: 🔞 JAV
+  - rule: DOMAIN-SUFFIX,jav321.com
+    group: 🔞 JAV
+  - rule: DOMAIN-SUFFIX,91porn.com
+    group: 🔞 JAV
+  - rule: DOMAIN-SUFFIX,av01.tv
+    group: 🔞 JAV
+
+  # —— ☁️ 云服务：华为云国际站 ——
+  - rule: DOMAIN-SUFFIX,codearts.ap-southeast-1.huaweicloud.com
+    group: ☁️ 云服务
+  - rule: DOMAIN-SUFFIX,snap-access.ap-southeast-1.myhuaweicloud.com
+    group: ☁️ 云服务
+  - rule: DOMAIN-SUFFIX,console-intl.huaweicloud.com
+    group: ☁️ 云服务
+
+  # —— DIRECT：其他 ——
+  - rule: DOMAIN-SUFFIX,111449.xyz
+    group: DIRECT
+    intent: 手工直连（当前无解析记录）
+
+# —— 手工 DNS 策略（同样是手工资产，必须一起迁移）——
+manual_dns_nameserver_policy:
+  +.oracle.com: [https://223.5.5.5/dns-query, https://1.12.12.12/dns-query]
+  +.oraclecloud.com: [https://223.5.5.5/dns-query, https://1.12.12.12/dns-query]
+  # 注：geosite:cn / geosite:geolocation-!cn 属于骨架策略，非手工单点，但重建时也要保留语义
