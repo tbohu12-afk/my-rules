@@ -1,8 +1,9 @@
 rules:
 # 由 tools/gen.py 生成，来源 manual/manual-rules.yaml；勿手改
-- DOMAIN-SUFFIX,talkatone.com,🏠 美国住宅
-- DOMAIN-SUFFIX,talkatone.net,🏠 美国住宅
-- DOMAIN-SUFFIX,tktn.be,🏠 美国住宅
+- DOMAIN-SUFFIX,talkatone.com,📞 Talkatone
+- DOMAIN-SUFFIX,talkatone.net,📞 Talkatone
+- DOMAIN-SUFFIX,tktn.be,📞 Talkatone
+- DOMAIN-SUFFIX,muse.ai,🎨 MuseAI
 - DOMAIN-SUFFIX,acidicshoulder.pro,🛑 广告拦截
 - DOMAIN-SUFFIX,agentrouter.org,custom-vl-reality-f3f22742
 - DOMAIN-SUFFIX,oracle.com,DIRECT
@@ -13,9 +14,6 @@ rules:
 - DOMAIN-SUFFIX,kngcdn.com,DIRECT
 - DOMAIN-SUFFIX,steampipe.akamaized.net,DIRECT
 - DOMAIN-SUFFIX,steamcdn-a.akamaihd.net,DIRECT
-- DOMAIN-SUFFIX,muse.ai,🇸🇬 新加坡
-- DOMAIN-SUFFIX,akamai.steamstatic.com,🇸🇬 新加坡
-- DOMAIN-SUFFIX,fastly.steamstatic.com,🇸🇬 新加坡
 - DOMAIN-KEYWORD,jav,🔞 JAV
 - DOMAIN-SUFFIX,javbus.com,🔞 JAV
 - DOMAIN-SUFFIX,javdb.com,🔞 JAV

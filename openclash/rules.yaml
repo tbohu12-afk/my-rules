@@ -1,7 +1,8 @@
 rules:
-- DOMAIN-SUFFIX,talkatone.com,🏠 美国住宅
-- DOMAIN-SUFFIX,talkatone.net,🏠 美国住宅
-- DOMAIN-SUFFIX,tktn.be,🏠 美国住宅
+- DOMAIN-SUFFIX,talkatone.com,📞 Talkatone
+- DOMAIN-SUFFIX,talkatone.net,📞 Talkatone
+- DOMAIN-SUFFIX,tktn.be,📞 Talkatone
+- DOMAIN-SUFFIX,muse.ai,🎨 MuseAI
 - DOMAIN-SUFFIX,acidicshoulder.pro,🛑 广告拦截
 - DOMAIN-SUFFIX,agentrouter.org,custom-vl-reality-f3f22742
 - DOMAIN-SUFFIX,oracle.com,DIRECT
@@ -12,9 +13,6 @@ rules:
 - DOMAIN-SUFFIX,kngcdn.com,DIRECT
 - DOMAIN-SUFFIX,steampipe.akamaized.net,DIRECT
 - DOMAIN-SUFFIX,steamcdn-a.akamaihd.net,DIRECT
-- DOMAIN-SUFFIX,muse.ai,🇸🇬 新加坡
-- DOMAIN-SUFFIX,akamai.steamstatic.com,🇸🇬 新加坡
-- DOMAIN-SUFFIX,fastly.steamstatic.com,🇸🇬 新加坡
 - DOMAIN-SUFFIX,javbus.com,🔞 JAV
 - DOMAIN-SUFFIX,javdb.com,🔞 JAV
 - DOMAIN-SUFFIX,missav.com,🔞 JAV
@@ -55,12 +53,6 @@ rules:
 - RULE-SET,biz-reddit,💬 社交
 - RULE-SET,biz-telegram,💬 社交
 - RULE-SET,biz-category-communication,💬 社交
-- RULE-SET,biz-netflix,📺 流媒体
-- RULE-SET,biz-disney,📺 流媒体
-- RULE-SET,biz-hbo,📺 流媒体
-- RULE-SET,biz-primevideo,📺 流媒体
-- RULE-SET,biz-spotify,📺 流媒体
-- RULE-SET,biz-category-media,📺 流媒体
 - RULE-SET,biz-category-games,🎮 游戏
 - RULE-SET,biz-steam,🎮 游戏
 - RULE-SET,biz-epicgames,🎮 游戏

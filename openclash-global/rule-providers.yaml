@@ -202,48 +202,6 @@ rule-providers:
     url: https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/category-communication.mrs
     path: ./rule_provider/biz-category-communication.mrs
     interval: 86400
-  biz-netflix:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/netflix.mrs
-    path: ./rule_provider/biz-netflix.mrs
-    interval: 86400
-  biz-disney:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/disney.mrs
-    path: ./rule_provider/biz-disney.mrs
-    interval: 86400
-  biz-hbo:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/hbo.mrs
-    path: ./rule_provider/biz-hbo.mrs
-    interval: 86400
-  biz-primevideo:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/primevideo.mrs
-    path: ./rule_provider/biz-primevideo.mrs
-    interval: 86400
-  biz-spotify:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/spotify.mrs
-    path: ./rule_provider/biz-spotify.mrs
-    interval: 86400
-  biz-category-media:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://raw.githubusercontent.com/tbohu12-afk/my-rules/main/mrs/category-media.mrs
-    path: ./rule_provider/biz-category-media.mrs
-    interval: 86400
   biz-category-games:
     type: http
     behavior: domain

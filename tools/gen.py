@@ -50,6 +50,14 @@ def build(base_url=None):
         manual_rules.append(line)
         (late_manual if item.get('position') == 'after-direct' else top_manual).append(line)
 
+    # 0) apps 特例组（域名 → 独立组，绑定在 nodegen/pools.yaml）
+    app_rules = []
+    for gname, cfg in (spec.get('apps') or {}).items():
+        for dom in cfg.get('domains') or []:
+            line = f'DOMAIN-SUFFIX,{dom},{gname}'
+            app_rules.append(line)
+            rules.append(line)
+
     # 1) 手工覆盖（最高优先级）
     rules.extend(top_manual)
 
@@ -97,10 +105,10 @@ def build(base_url=None):
     rules.append('GEOIP,CN,🇨🇳 直连')
     rules.append('MATCH,🌍 全球代理')
 
-    return spec, providers, rules, manual_rules
+    return spec, providers, rules, manual_rules, app_rules
 
 
-def write_dir(subdir, providers, rules, manual_rules):
+def write_dir(subdir, providers, rules, manual_rules, app_rules):
     oc = os.path.join(ROOT, subdir)
     os.makedirs(oc, exist_ok=True)
     with open(os.path.join(oc, 'rule-providers.yaml'), 'w', encoding='utf-8') as f:
@@ -112,17 +120,19 @@ def write_dir(subdir, providers, rules, manual_rules):
     with open(os.path.join(oc, 'custom-rules.list'), 'w', encoding='utf-8') as f:
         f.write('rules:\n')
         f.write('# 由 tools/gen.py 生成，来源 manual/manual-rules.yaml；勿手改\n')
+        for line in app_rules:
+            f.write(f'- {line}\n')
         for line in manual_rules:
             f.write(f'- {line}\n')
 
 
 def main():
     spec = load()[0]
-    _, providers, rules, manual_rules = build(spec['base_url'])
-    write_dir('openclash', providers, rules, manual_rules)
+    _, providers, rules, manual_rules, app_rules = build(spec['base_url'])
+    write_dir('openclash', providers, rules, manual_rules, app_rules)
     if spec.get('base_url_global'):
-        _, gp, gr, gm = build(spec['base_url_global'])
-        write_dir('openclash-global', gp, gr, gm)
+        _, gp, gr, gm, ga = build(spec['base_url_global'])
+        write_dir('openclash-global', gp, gr, gm, ga)
 
     used_groups = sorted({r.split(',')[-1] for r in rules} | {'DIRECT'})
     print(f'rule-providers: {len(providers)} 个'

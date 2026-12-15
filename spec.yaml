@@ -31,17 +31,21 @@ business:
   "🐙 开发": [github, gitlab, category-dev]
   "📱 社交视频": [twitter, instagram, tiktok]
   "💬 社交": [category-social-media-!cn, facebook, whatsapp, discord, reddit, telegram, category-communication]
-  "📺 流媒体": [netflix, disney, hbo, primevideo, spotify, category-media]
   "🎮 游戏": [category-games, steam, epicgames, playstation, xbox, nintendo]
   "☁️ 云服务": [aws, azure, cloudflare]
   "🛒 购物支付": [paypal, stripe, amazon, ebay]
   "🔞 JAV": [category-porn]
   "⚡ 测速下载": [category-speedtest]
 
-# 📱 社交视频 必须排在 💬 社交 之前：category-social-media-!cn 也包含 x.com / twimg.com（视频 CDN），
-# 顺序错了 X 的视频会被稳定池接走。🐙 开发 拆成下载（docker/npmjs）与登录（github/gitlab/category-dev）。
+# apps 特例组：域名 + 独立组（组由 nodegen/pools.yaml 定义绑定哪些节点）
+apps:
+  "📞 Talkatone":
+    domains: [talkatone.com, talkatone.net, tktn.be]
+    why: Talkatone 必须美国住宅 IP；独立组便于单独换出口
+  "🎨 MuseAI":
+    domains: [muse.ai]
+    why: 用户指定：住宅新加坡优先，机场新加坡兜底
 
-# —— 明确不用的上游文件（避免重复引入冲突）——
 unused:
   gfw.txt:        "曾作为「明确被墙」优先层，实测会抢走业务分组（x.com/github 命中 base-gfw），已移出规则"
   tld-not-cn.txt: "会把非 CN 顶级域整体代理，过于激进"
