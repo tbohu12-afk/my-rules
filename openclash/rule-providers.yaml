@@ -104,20 +104,6 @@ rule-providers:
     url: http://8.148.20.156/rules-v2/mrs/anthropic.mrs
     path: ./rule_provider/biz-anthropic.mrs
     interval: 86400
-  biz-github:
-    type: http
-    behavior: domain
-    format: mrs
-    url: http://8.148.20.156/rules-v2/mrs/github.mrs
-    path: ./rule_provider/biz-github.mrs
-    interval: 86400
-  biz-gitlab:
-    type: http
-    behavior: domain
-    format: mrs
-    url: http://8.148.20.156/rules-v2/mrs/gitlab.mrs
-    path: ./rule_provider/biz-gitlab.mrs
-    interval: 86400
   biz-docker:
     type: http
     behavior: domain
@@ -132,19 +118,26 @@ rule-providers:
     url: http://8.148.20.156/rules-v2/mrs/npmjs.mrs
     path: ./rule_provider/biz-npmjs.mrs
     interval: 86400
+  biz-github:
+    type: http
+    behavior: domain
+    format: mrs
+    url: http://8.148.20.156/rules-v2/mrs/github.mrs
+    path: ./rule_provider/biz-github.mrs
+    interval: 86400
+  biz-gitlab:
+    type: http
+    behavior: domain
+    format: mrs
+    url: http://8.148.20.156/rules-v2/mrs/gitlab.mrs
+    path: ./rule_provider/biz-gitlab.mrs
+    interval: 86400
   biz-category-dev:
     type: http
     behavior: domain
     format: mrs
     url: http://8.148.20.156/rules-v2/mrs/category-dev.mrs
     path: ./rule_provider/biz-category-dev.mrs
-    interval: 86400
-  biz-category-social-media-not-cn:
-    type: http
-    behavior: domain
-    format: mrs
-    url: http://8.148.20.156/rules-v2/mrs/category-social-media-!cn.mrs
-    path: ./rule_provider/biz-category-social-media-not-cn.mrs
     interval: 86400
   biz-twitter:
     type: http
@@ -153,12 +146,26 @@ rule-providers:
     url: http://8.148.20.156/rules-v2/mrs/twitter.mrs
     path: ./rule_provider/biz-twitter.mrs
     interval: 86400
-  biz-telegram:
+  biz-instagram:
     type: http
     behavior: domain
     format: mrs
-    url: http://8.148.20.156/rules-v2/mrs/telegram.mrs
-    path: ./rule_provider/biz-telegram.mrs
+    url: http://8.148.20.156/rules-v2/mrs/instagram.mrs
+    path: ./rule_provider/biz-instagram.mrs
+    interval: 86400
+  biz-tiktok:
+    type: http
+    behavior: domain
+    format: mrs
+    url: http://8.148.20.156/rules-v2/mrs/tiktok.mrs
+    path: ./rule_provider/biz-tiktok.mrs
+    interval: 86400
+  biz-category-social-media-not-cn:
+    type: http
+    behavior: domain
+    format: mrs
+    url: http://8.148.20.156/rules-v2/mrs/category-social-media-!cn.mrs
+    path: ./rule_provider/biz-category-social-media-not-cn.mrs
     interval: 86400
   biz-facebook:
     type: http
@@ -166,13 +173,6 @@ rule-providers:
     format: mrs
     url: http://8.148.20.156/rules-v2/mrs/facebook.mrs
     path: ./rule_provider/biz-facebook.mrs
-    interval: 86400
-  biz-instagram:
-    type: http
-    behavior: domain
-    format: mrs
-    url: http://8.148.20.156/rules-v2/mrs/instagram.mrs
-    path: ./rule_provider/biz-instagram.mrs
     interval: 86400
   biz-whatsapp:
     type: http
@@ -194,6 +194,13 @@ rule-providers:
     format: mrs
     url: http://8.148.20.156/rules-v2/mrs/reddit.mrs
     path: ./rule_provider/biz-reddit.mrs
+    interval: 86400
+  biz-telegram:
+    type: http
+    behavior: domain
+    format: mrs
+    url: http://8.148.20.156/rules-v2/mrs/telegram.mrs
+    path: ./rule_provider/biz-telegram.mrs
     interval: 86400
   biz-category-communication:
     type: http

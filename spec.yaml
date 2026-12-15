@@ -26,16 +26,21 @@ base:
 
 # —— 业务分组（mrs/ 目录，源自 MetaCubeX/meta-rules-dat，mihomo 原生）——
 business:
-  "🌐 谷歌":     [google, youtube]
-  "🤖 AI":       [category-ai-!cn, openai, anthropic]
-  "🐙 开发":     [github, gitlab, docker, npmjs, category-dev]
-  "💬 社交":     [category-social-media-!cn, twitter, telegram, facebook, instagram, whatsapp, discord, reddit, category-communication]
-  "📺 流媒体":   [netflix, disney, hbo, primevideo, spotify, category-media]
-  "🎮 游戏":     [category-games, steam, epicgames, playstation, xbox, nintendo]
-  "☁️ 云服务":   [aws, azure, cloudflare]
+  "🌐 谷歌": [google, youtube]
+  "🤖 AI": [category-ai-!cn, openai, anthropic]
+  "🐙 开发-下载": [docker, npmjs]
+  "🐙 开发": [github, gitlab, category-dev]
+  "📱 社交视频": [twitter, instagram, tiktok]
+  "💬 社交": [category-social-media-!cn, facebook, whatsapp, discord, reddit, telegram, category-communication]
+  "📺 流媒体": [netflix, disney, hbo, primevideo, spotify, category-media]
+  "🎮 游戏": [category-games, steam, epicgames, playstation, xbox, nintendo]
+  "☁️ 云服务": [aws, azure, cloudflare]
   "🛒 购物支付": [paypal, stripe, amazon, ebay]
-  "🔞 JAV":      [category-porn]
+  "🔞 JAV": [category-porn]
   "⚡ 测速下载": [category-speedtest]
+
+# 📱 社交视频 必须排在 💬 社交 之前：category-social-media-!cn 也包含 x.com / twimg.com（视频 CDN），
+# 顺序错了 X 的视频会被稳定池接走。🐙 开发 拆成下载（docker/npmjs）与登录（github/gitlab/category-dev）。
 
 # —— 明确不用的上游文件（避免重复引入冲突）——
 unused:
