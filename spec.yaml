@@ -18,7 +18,6 @@ base:
   lancidr:     { file: lancidr.txt,     behavior: ipcidr,  group: DIRECT, no_resolve: true }
   apple:       { file: apple.txt,       behavior: domain,  group: DIRECT }
   icloud:      { file: icloud.txt,      behavior: domain,  group: DIRECT }
-  gfw:         { file: gfw.txt,         behavior: domain,  group: "🌍 全球代理" }
   direct:      { file: direct.txt,      behavior: domain,  group: "🇨🇳 直连" }
   proxy:       { file: proxy.txt,       behavior: domain,  group: "🌍 全球代理" }
   telegramcidr: { file: telegramcidr.txt,behavior: ipcidr,  group: "🌍 全球代理", no_resolve: true }
@@ -44,6 +43,7 @@ business:
 
 # —— 明确不用的上游文件（避免重复引入冲突）——
 unused:
+  gfw.txt:        "曾作为「明确被墙」优先层，实测会抢走业务分组（x.com/github 命中 base-gfw），已移出规则"
   tld-not-cn.txt: "会把非 CN 顶级域整体代理，过于激进"
   google.txt:     "上游标注[慎用]；谷歌分流交给 mrs/google"
   tld-not-cn.txt: "会把非 CN 顶级域整体代理，过于激进"
@@ -52,9 +52,11 @@ unused:
   category-ai-chat-!cn.mrs: "与 category-ai-!cn 内容完全相同（上游即 include 关系），重复"
 
 # —— 规则顺序（唯一事实源，gen.py 与 check-conflicts.py 都只读这里）——
-# 三层优先级：明确被墙(gfw) > 国内直连(direct) > 业务分组(mrs) > 其余被墙(proxy)
+# 优先级：国内直连(direct) > 业务分组(mrs) > 其余被墙(proxy)
+# gfw 层已移除：放在业务组之前会把 X/GitHub 等抢走（实测 x.com 命中 base-gfw），
+# 放在 direct 之后又失去意义。GFWList 与 direct 重叠的 57 个域名改由人工判断。
 order:
-  before_business: [private, lancidr, reject, icloud, apple, gfw, direct]
+  before_business: [private, lancidr, reject, icloud, apple, direct]
   after_business:  [proxy, telegramcidr, cncidr]
 
 interval: 86400

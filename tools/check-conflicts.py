@@ -90,14 +90,13 @@ def main():
         else:
             add('FAIL', 'order-manual', f'手工规则位置非法（既不在顶层也不在 direct 之后）: {r}')
 
-    for name, i in (('base-reject', i_reject), ('base-gfw', i_gfw), ('base-direct', i_direct),
-                    ('base-proxy', i_proxy)):
+    for name, i in (('base-reject', i_reject), ('base-direct', i_direct), ('base-proxy', i_proxy)):
         if i < 0:
             add('FAIL', 'order-missing', f'{name} 未出现在 rules 中')
-    if i_reject > i_direct:
+    if i_reject >= 0 and i_direct >= 0 and i_reject > i_direct:
         add('FAIL', 'order-reject', 'reject 排在 direct 之后，国内域名可能被广告清单拦掉')
-    if i_gfw > i_direct:
-        add('FAIL', 'order-gfw', 'gfw 排在 direct 之后，明确被墙的域名会被误放行直连')
+    if i_gfw >= 0 and i_direct >= 0 and i_gfw > i_direct:
+        add('WARN', 'order-gfw', 'gfw 排在 direct 之后，已失去「明确被墙优先」的作用')
     if biz_idx and i_direct > min(biz_idx):
         add('FAIL', 'order-direct', 'direct 排在业务分组之后，业务分类会抢走国内直连')
     if biz_idx and i_proxy < max(biz_idx):
@@ -132,6 +131,8 @@ def main():
         ('reject', 'proxy', i_reject, i_proxy, '广告优先于代理'),
     ]
     for an, bn, ia, ib, why in order_pairs:
+        if an not in spec['base'] or bn not in spec['base']:
+            continue  # 该清单已不在规则里引用
         a_suf, a_plain, _, _ = lists[an]
         b_suf, b_plain, _, _ = lists[bn]
         both = {x for x in (a_suf | a_plain) if covered(x, b_suf, b_plain)}

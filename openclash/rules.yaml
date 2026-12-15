@@ -33,7 +33,6 @@ rules:
 - RULE-SET,base-reject,🛑 广告拦截
 - RULE-SET,base-icloud,DIRECT
 - RULE-SET,base-apple,DIRECT
-- RULE-SET,base-gfw,🌍 全球代理
 - RULE-SET,base-direct,🇨🇳 直连
 - DOMAIN-KEYWORD,jav,🔞 JAV
 - RULE-SET,biz-google,🌐 谷歌

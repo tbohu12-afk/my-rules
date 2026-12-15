@@ -34,13 +34,6 @@ rule-providers:
     url: http://8.148.20.156/rules-v2/clash/icloud.txt
     path: ./rule_provider/base-icloud.yaml
     interval: 86400
-  base-gfw:
-    type: http
-    behavior: domain
-    format: yaml
-    url: http://8.148.20.156/rules-v2/clash/gfw.txt
-    path: ./rule_provider/base-gfw.yaml
-    interval: 86400
   base-direct:
     type: http
     behavior: domain
